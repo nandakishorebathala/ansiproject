@@ -1,0 +1,15 @@
+---
+- name: Play16
+  hosts: localhost
+  become: true
+  become_user: root
+  vars:
+    fname: /home/ansible/names.txt
+  tasks:
+    - name: "{{fname}} will be edited"
+      ansible.builtin.lineinfile:
+        path: "{{fname}}"
+        insertafter: 'yuvaraj'
+        line: "Keerthi"
+        backup: true
+...

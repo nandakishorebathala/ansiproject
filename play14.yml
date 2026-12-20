@@ -1,0 +1,13 @@
+--- 
+- name: Playbook 12
+  hosts: localhost
+  become: true
+  become_user: root
+  vars:
+    class: Ansible
+  tasks:
+    - name: Task to print a message
+      ansible.builtin.debug:
+        #msg: "Iam attending {{class}} classes"
+        #msg:{{class}} #this deosn't work 
+...

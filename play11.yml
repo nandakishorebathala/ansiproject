@@ -1,0 +1,23 @@
+---
+- name: Playbook to create a file using lineinfile module
+  hosts: localhost
+  become: true
+  gather_facts: false
+  tasks:
+    - name: Task to create a file 
+      ansible.builtin.lineinfile:
+        path: /home/ansible/lineinfile.txt
+        create: true
+    - name: Task to add a line in created file
+      ansible.builtin.lineinfile:
+        path: /home/ansible/lineinfile.txt
+        line: "This file creatd by the lineinfile module"
+        state: present
+    - name: Task to write a line under the above line
+      ansible.builtin.lineinfile:
+        path: /home/ansible/lineinfile.txt
+        insertafter: '^This file'
+        line : 'second line'
+        state: present
+...
+         

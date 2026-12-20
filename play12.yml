@@ -1,0 +1,10 @@
+--- 
+- name: Playbook 12
+  hosts: localhost
+  become: true
+  become_user: root
+  tasks:
+    - name: Task to print a message
+      ansible.builtin.debug:
+        msg: "I am in debug Module"
+...

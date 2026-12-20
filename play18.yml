@@ -1,0 +1,10 @@
+--- 
+- name: Playbook 18
+  hosts: localhost
+  vars_files:
+   - vars/info.yml  
+  tasks:
+    - name: Print vars
+      debug:
+        msg: "Variables are city: {{city}}, state: {{state}}, county: {{country}}"
+...

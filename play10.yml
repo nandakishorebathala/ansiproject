@@ -1,0 +1,12 @@
+---
+- name: Play9
+  hosts: localhost
+  become: true
+  tasks:
+    - name: Task to edit /home/ansible/name.txt
+      ansible.builtin.lineinfile:
+        path: /home/ansible/names.txt
+        insertafter: 'yuvaraj'
+        line: "Keerthi"
+        backup: true
+...

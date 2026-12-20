@@ -1,0 +1,12 @@
+--- 
+- name: Playbook 18
+  hosts: localhost
+  vars:
+    names:
+      - Nanda
+      - vamsi
+  tasks:
+    - name: Print vars
+      debug:
+        msg: "{{names}}"
+...
