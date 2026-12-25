@@ -1,0 +1,22 @@
+---
+# Tasks file for httpd
+
+- name: Install the httpd package
+  ansible.builtin.dnf:
+    name: "{{ package }}"
+    state: "{{ package_state }}"
+
+- name: Start and enable the httpd service
+  ansible.builtin.systemd_service:
+    name: "{{ package }}"
+    state: "{{ service_state }}"
+    enabled: "{{ service_enabled }}"
+
+- name: Create index.html
+  ansible.builtin.copy:
+    content: "{{ web_content }}"
+    dest: "{{ web_root }}/{{ web_file }}"
+    owner: "{{ web_owner }}"
+    group: "{{ web_group }}"
+    mode: "{{ web_mode }}"
+  notify: Restart httpd

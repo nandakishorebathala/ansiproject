@@ -1,0 +1,14 @@
+# defaults file for httpd
+package: httpd
+package_state: latest
+service_state: started
+service_enabled: true
+service_restarted: restarted
+
+web_root: /var/www/html
+web_file: index.html
+web_owner: root
+web_group: root
+web_mode: '0644'
+
+web_content: "Welcome to Nanda's Apache Server!"

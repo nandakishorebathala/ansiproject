@@ -1,0 +1,7 @@
+---
+- name: Install and configure HTTPD
+  hosts: web
+  become: true
+  gather_facts: false
+  roles:
+    - httpd

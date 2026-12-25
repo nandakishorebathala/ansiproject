@@ -1,0 +1,7 @@
+#SPDX-License-Identifier: MIT-0
+# handlers file for httpd
+---
+- name: Restart httpd
+  ansible.builtin.systemd_service:
+    name: "{{ package }}"
+    state: restarted
