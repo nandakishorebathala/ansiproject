@@ -1,0 +1,21 @@
+---
+- name: Start and Enable Apache
+  hosts: web
+  become: true
+
+  tasks:
+    - name: Start and enable HTTPD
+      ansible.builtin.service:
+        name: httpd
+        state: started
+        enabled: true
+
+    - name: Check HTTPD service status
+      ansible.builtin.command:
+        cmd: systemctl is-active httpd
+      register: httpd_status
+      changed_when: false
+
+    - name: Display HTTPD status
+      ansible.builtin.debug:
+        msg: "HTTPD status: {{ httpd_status.stdout }}"
