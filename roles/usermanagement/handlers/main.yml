@@ -1,0 +1,6 @@
+#SPDX-License-Identifier: MIT-0
+---
+# handlers file for usermangement
+- name: User creation success
+  ansible.builtin.debug:
+    msg: "User {{ managed_user }} created successfully on {{ inventory_hostname }}."

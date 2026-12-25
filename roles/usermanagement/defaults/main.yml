@@ -1,0 +1,13 @@
+#SPDX-License-Identifier: MIT-0
+# defaults file for usermangement
+---
+# Default variables for usermanagement role
+
+
+managed_user: stark
+managed_uid: 2005
+managed_shell: /bin/bash
+managed_home: "/home/{{ managed_user }}"
+managed_state: present
+managed_create_home: true
+managed_comment: "Ansible Managed User"
