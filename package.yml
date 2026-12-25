@@ -1,6 +1,6 @@
 ---
 - name: Package Management
-  hosts: all
+  hosts: web
   become: true
 
   roles:
