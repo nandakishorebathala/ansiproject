@@ -1,0 +1,13 @@
+---
+- name: Configure Apache Web Page
+  hosts: all
+  become: true
+
+  tasks:
+    - name: Create Apache welcome page
+      ansible.builtin.copy:
+        content: "Welcome to Nanda kishore's Apache Server!"
+        dest: /var/www/html/index.html
+        owner: root
+        group: root
+        mode: '0644'
